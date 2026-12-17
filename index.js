@@ -106,8 +106,7 @@ async function run() {
     const namedLogo = core.getInput("namedLogo");
     const logoSvg = core.getInput("logoSvg");
     const logoColor = core.getInput("logoColor");
-    const logoWidth = core.getInput("logoWidth");
-    const logoPosition = core.getInput("logoPosition");
+    const logoSize = core.getInput("logoSize");
     const style = core.getInput("style");
     const cacheSeconds = core.getInput("cacheSeconds");
 
@@ -131,12 +130,8 @@ async function run() {
       data.logoColor = logoColor;
     }
 
-    if (!isSvgFile && logoWidth != "") {
-      data.logoWidth = parseInt(logoWidth);
-    }
-
-    if (!isSvgFile && logoPosition != "") {
-      data.logoPosition = logoPosition;
+    if (!isSvgFile && logoSize != "") {
+      data.logoSize = logoSize;
     }
 
     if (style != "") {
