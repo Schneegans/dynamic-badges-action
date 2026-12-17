@@ -13,7 +13,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 This action allows you to create badges for your README.md with [shields.io](https://shields.io) which may change with every commit. To do this, this action does not need to push anything to your repository!
 
-This action supports all [configuration options of shields.io/endpoint](https://shields.io/endpoint) and can be used in various ways:
+This action supports all [configuration options of shields.io/badges/endpoint-badge](https://shields.io/badges/endpoint-badge) and can be used in various ways:
 
 - Show custom CI statistics from GitHub actions, such as code coverage or detailed test results.
 - Show metadata of your repository such as [lines of code, comment line percentage](https://schneegans.github.io/tutorials/2022/04/18/badges), ...
@@ -107,7 +107,7 @@ Embed the badge with:
 ### Shields.io Parameters (optional)
 
 All these parameters are optional.
-They are directly passed to [shields.io](https://shields.io). See the [official documentation](https://shields.io/endpoint) for more detailed explanations.
+They are directly passed to [shields.io](https://shields.io). See the [official documentation](https://shields.io/badges/endpoint-badge) for more detailed explanations.
 
 | Parameter      | Description                                                                                                                                                                              | Supported in SVG Mode |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
@@ -119,8 +119,7 @@ They are directly passed to [shields.io](https://shields.io). See the [official 
 | `namedLogo`    | A logo name from [simpleicons.org](http://simpleicons.org/).                                                                                                                             |                       |
 | `logoSvg`      | An svg-string to be used as logo.                                                                                                                                                        |                       |
 | `logoColor`    | The color for the logo.                                                                                                                                                                  |                       |
-| `logoWidth`    | The space allocated for the logo.                                                                                                                                                        |                       |
-| `logoPosition` | The position of the logo.                                                                                                                                                                |                       |
+| `logoSize`     | `none` or `auto`.                                                                                                                                                                        |                       |
 | `style`        | The style like "flat" or "social".                                                                                                                                                       | ✅                    |
 | `cacheSeconds` | The cache lifetime in seconds (must be greater than 300).                                                                                                                                |                       |
 
