@@ -48,11 +48,8 @@ inputs:
   logoColor:
     description: "The color for the logo"
     required: false
-  logoWidth:
-    description: "The space allocated for the logo"
-    required: false
-  logoPosition:
-    description: "The position of the logo"
+  logoSize:
+    description: "`none` or `auto`"
     required: false
   style:
     description: 'The style like "flat" or "social"'
