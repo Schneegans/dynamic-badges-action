@@ -6,7 +6,7 @@
 // SPDX-FileCopyrightText: Simon Schneegans <code@simonschneegans.de>
 // SPDX-License-Identifier: MIT
 
-import core from "@actions/core";
+import * as core from "@actions/core";
 import { makeBadge } from "badge-maker";
 
 const gistUrl = new URL(core.getInput("gistID"), core.getInput("host"));

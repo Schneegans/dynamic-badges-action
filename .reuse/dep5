@@ -13,8 +13,8 @@ Copyright: Metabolize LLC
 License: MIT
 
 Files: node_modules/badge-maker/*
-Copyright: Thaddée Tyl <thaddee.tyl@gmail.com>
-License: CC0-1.0
+Copyright: Thaddée Tyl, Paul Melnikow, Pierre-Yves Bigourdan and contributors
+License: MIT OR Apache-2.0
 
 Files: node_modules/binary-search/*
 Copyright: The Dark Sky Company, LLC
@@ -36,6 +36,6 @@ Files: node_modules/tunnel/*
 Copyright: Koichi Kobayashi
 License: MIT
 
-Files: node_modules/uuid/*
-Copyright: Robert Kieffer and other contributors
+Files: node_modules/undici/*
+Copyright: Matteo Collina and Undici contributors
 License: MIT
