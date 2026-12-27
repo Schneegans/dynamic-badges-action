@@ -13,7 +13,7 @@ import { startMockGist } from "./mock-gist.js";
 
 const action = fileURLToPath(new URL("../index.js", import.meta.url));
 
-async function runAction(t, inputs = {}, mockOptions = {}) {
+async function runAction(t, inputs = {}, mockOptions = {}, extraEnv = {}) {
   const mock = await startMockGist(mockOptions);
   t.after(mock.close);
 
@@ -28,7 +28,7 @@ async function runAction(t, inputs = {}, mockOptions = {}) {
     ...inputs,
   };
 
-  const env = {};
+  const env = { ...extraEnv };
   for (const [name, value] of Object.entries(allInputs)) {
     env[`INPUT_${name.toUpperCase()}`] = String(value);
   }
@@ -151,6 +151,30 @@ test("does not read the gist if forceUpdate is set", async (t) => {
 
   assert.equal(result.code, 0, result.stdout);
   assert.deepEqual(methods(result), ["PATCH"]);
+});
+
+test("logs inputs and requests if ACTIONS_RUNNER_DEBUG is set", async (t) => {
+  const result = await runAction(t, { message: "World\n::error::injected" }, {}, { ACTIONS_RUNNER_DEBUG: "True" });
+
+  assert.equal(result.code, 0, result.stdout);
+  assert.match(result.stdout, /^\[debug\] Input auth: \*\*\*$/m);
+  assert.match(result.stdout, /^\[debug\] Input message: "World\\n::error::injected"$/m);
+  assert.match(result.stdout, /^\[debug\] Request: GET http:.*\/gists\/1234$/m);
+  assert.match(result.stdout, /^\[debug\] Request: PATCH http:.*\/gists\/1234$/m);
+  assert.match(result.stdout, /^\[debug\] Request headers: .*"authorization":"\*\*\*"/m);
+  assert.match(result.stdout, /^\[debug\] Request body: \{"files":/m);
+  assert.doesNotMatch(result.stdout, /^::error::/m);
+  assert.doesNotMatch(result.stdout, /secret-token/);
+});
+
+test("only emits debug commands if ACTIONS_RUNNER_DEBUG is not set", async (t) => {
+  const result = await runAction(t);
+
+  assert.equal(result.code, 0, result.stdout);
+  assert.match(result.stdout, /^::debug::Input message: "World"$/m);
+  assert.match(result.stdout, /^::debug::Request: PATCH /m);
+  assert.doesNotMatch(result.stdout, /^\[debug\]/m);
+  assert.doesNotMatch(result.stdout, /secret-token/);
 });
 
 test("fails without an auth token", async (t) => {

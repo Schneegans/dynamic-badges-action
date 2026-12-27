@@ -14,6 +14,8 @@ jobs:
         run: echo "ANSWER=42" >> $GITHUB_ENV
       - name: Create the Badge
         uses: schneegans/dynamic-badges-action@master
+        env:
+          ACTIONS_RUNNER_DEBUG: true
         with:
           auth: ${{ secrets.GIST_SECRET }}
           gistID: 2ab8f1d386f13aaebccbd87dac94068d
@@ -30,6 +32,8 @@ jobs:
     steps:
       - name: Create the Badge
         uses: schneegans/dynamic-badges-action@master
+        env:
+          ACTIONS_RUNNER_DEBUG: true
         with:
           auth: ${{ secrets.GIST_SECRET }}
           gistID: 2ab8f1d386f13aaebccbd87dac94068d

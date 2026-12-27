@@ -174,6 +174,22 @@ For all values in between, the color will be interpolated.
     minColorRange: 0
 ```
 
+### Debugging
+
+If your badge does not look as expected, you can make the action print all of its input values and all requests sent to the gist API.
+Your `auth` token is never printed.
+
+To do this, either re-run the job with [debug logging](https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging) enabled, or set the `ACTIONS_RUNNER_DEBUG` environment variable for the step:
+
+```yml
+- name: Create Awesome Badge
+  uses: schneegans/dynamic-badges-action@v1.9.0
+  env:
+    ACTIONS_RUNNER_DEBUG: true
+  with:
+    # ...
+```
+
 ### Self-hosted runner compatibility
 
 The current action is compatible with `node24` only. In order to use it with a self-hosted runner, you must use runner with `node24` installed. Your runner version must be equal or higher than [v2.327.1](https://github.com/actions/runner/releases/tag/v2.327.1).
