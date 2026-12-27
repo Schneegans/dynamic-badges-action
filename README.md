@@ -186,6 +186,14 @@ report this via [GitHub issues](https://github.com/schneegans/dynamic-badges-act
 We are happy to receive contributions in the form of **pull requests** via GitHub.
 Feel free to fork the repository, implement your changes and create a merge request to the `master` branch.
 
+### Testing
+
+Run `npm test` to execute the tests. They run the action against a local mock of the gist API, so no token is required.
+
+The `node_modules` directory is committed to the repository, as GitHub runs the action without installing any dependencies.
+After changing dependencies, run `npm ci` and commit the changes in `node_modules` as well.
+If packages were added or removed, you may also have to update [`.reuse/dep5`](.reuse/dep5).
+
 ### Git Commit Messages
 
 Commits should start with a Capital letter and should be written in present tense (e.g. **:tada: Add cool new feature** instead of **:tada: Added cool new feature**).
