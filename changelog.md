@@ -11,6 +11,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 #### Changes
 
+- If debug logging is enabled or `ACTIONS_RUNNER_DEBUG` is set to `true`, the action now prints all input values and all requests sent to the gist API.
 - Removed the old and now unsupported `logoPosition` and `logoWidth` parameters and added support for the new `logoSize` parameter instead. Thanks to [@jamessouth](https://github.com/jamessouth) for this contribution!
 - Updated dependencies, which also fixes a known vulnerability in one of them. Badges created in SVG mode now use the new shields.io color palette with higher text contrast.
 

@@ -9,6 +9,36 @@
 import * as core from "@actions/core";
 import { makeBadge } from "badge-maker";
 
+// All inputs of action.yml apart from the auth secret, which must never be logged.
+const loggedInputs = [
+  "gistID", "filename", "label", "message", "host", "forceUpdate", "labelColor", "color",
+  "isError", "namedLogo", "logoSvg", "logoColor", "logoSize", "style", "cacheSeconds",
+  "valColorRange", "maxColorRange", "minColorRange", "invertColorRange",
+  "colorRangeSaturation", "colorRangeLightness",
+];
+
+// The runner only shows core.debug() messages if step debug logging is enabled. If
+// ACTIONS_RUNNER_DEBUG is set, we have to print them as normal messages instead.
+function debug(message) {
+  if (process.env.ACTIONS_RUNNER_DEBUG?.toLowerCase() === "true") {
+    core.info(`[debug] ${message}`);
+  } else {
+    core.debug(message);
+  }
+}
+
+// Values are JSON-encoded so that line breaks in them cannot inject workflow commands.
+function logInputs() {
+  debug(`Input auth: ${core.getInput("auth") ? "***" : '""'}`);
+
+  for (const name of loggedInputs) {
+    debug(`Input ${name}: ${JSON.stringify(core.getInput(name))}`);
+  }
+}
+
+// This comes first, as even an invalid host input makes the next line fail.
+logInputs();
+
 const gistUrl = new URL(core.getInput("gistID"), core.getInput("host"));
 
 // Combined headers logic to keep authentication uniform
@@ -22,12 +52,25 @@ function getHeaders() {
   ]);
 }
 
+function requestGist(options) {
+  const headers = { ...Object.fromEntries(options.headers), authorization: "***" };
+
+  debug(`Request: ${options.method} ${gistUrl}`);
+  debug(`Request headers: ${JSON.stringify(headers)}`);
+
+  if (options.body) {
+    debug(`Request body: ${options.body}`);
+  }
+
+  return fetch(gistUrl, options);
+}
+
 async function updateGist(body) {
   const headers = getHeaders();
   headers.append("Content-Length", String(new TextEncoder().encode(body).length));
 
   // https://docs.github.com/en/rest/gists/gists?apiVersion=2026-03-10&versionId=free-pro-team%40latest&productId=rest#update-a-gi
-  const response = await fetch(gistUrl, {
+  const response = await requestGist({
     method: "PATCH", 
     headers,
     body,
@@ -156,7 +199,7 @@ async function run() {
       await updateGist(body); 
     } else {
       // Get the old gist.
-      const response = await fetch(gistUrl, {
+      const response = await requestGist({
         method: "GET",
         headers: getHeaders(),
       });
