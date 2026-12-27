@@ -3,17 +3,23 @@
 
 name: Build Badges
 
-on: [push]
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "master"
 
+# Manual runs use the selected branch's action and update the same gist.
 jobs:
   answer-badge:
     name: Create Answer Badge
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v6
       - name: Get the Numbers
         run: echo "ANSWER=42" >> $GITHUB_ENV
       - name: Create the Badge
-        uses: schneegans/dynamic-badges-action@master
+        uses: ./
         env:
           ACTIONS_RUNNER_DEBUG: true
         with:
@@ -30,8 +36,9 @@ jobs:
     name: Create SVG Badge
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v6
       - name: Create the Badge
-        uses: schneegans/dynamic-badges-action@master
+        uses: ./
         env:
           ACTIONS_RUNNER_DEBUG: true
         with:
@@ -61,6 +68,7 @@ jobs:
           - 90
           - 100
     steps:
+      - uses: actions/checkout@v6
       - name: "Stagger"
         run: |
           # Gist returns 500 if we try to update many files in the same gist all at once.
@@ -68,7 +76,7 @@ jobs:
           # https://nedbatchelder.com/blog/202209/making_a_coverage_badge.html
           sleep $( expr ${{ matrix.total }} / 10 )
       - name: "Make badge"
-        uses: schneegans/dynamic-badges-action@master
+        uses: ./
         with:
           auth: ${{ secrets.GIST_SECRET }}
           gistID: 2ab8f1d386f13aaebccbd87dac94068d
