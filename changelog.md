@@ -5,6 +5,14 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Changelog of the Dynamic Badges Action
 
+## [unreleased]
+
+**Release Date:** TBD
+
+#### Changes
+
+- Removed the old and now unsupported `logoPosition` and `logoWidth` parameters and added support for the new `logoSize` parameter instead. Thanks to [@jamessouth](https://github.com/jamessouth) for this contribution!
+
 ## [Dynamic Badges Action 1.9.0](https://github.com/Schneegans/dynamic-badges-action/tree/v1.9.0)
 
 **Release Date:** 2026-07-10
