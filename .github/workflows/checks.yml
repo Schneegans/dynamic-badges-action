@@ -7,8 +7,63 @@ on:
   push:
     branches:
       - "**"
+  pull_request:
 
 jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24 # Keep in sync with action.yml.
+      # There is intentionally no "npm ci" here, so that the committed node_modules are tested.
+      - name: Run Tests
+        run: npm test
+
+  dependencies:
+    name: Check Committed Dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Reinstall Dependencies
+        run: npm ci
+      - name: Compare with Committed node_modules
+        run: |
+          changes=$(git status --porcelain --untracked-files=all --ignored)
+          if [ -n "$changes" ]; then
+            echo "node_modules does not match package-lock.json:"
+            echo "$changes"
+            exit 1
+          fi
+
+  smoke-test:
+    name: Run Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Start Mock Gist API
+        run: |
+          node test/mock-gist.js 8080 &
+          curl --silent --retry 10 --retry-connrefused http://127.0.0.1:8080/requests
+      - name: Run this Action
+        uses: ./
+        with:
+          auth: dummy-token
+          gistID: smoke-test
+          host: http://127.0.0.1:8080/gists/
+          filename: test.json
+          label: Hello
+          message: World
+      - name: Check that the Gist was Updated
+        run: |
+          curl --silent --fail http://127.0.0.1:8080/requests |
+            jq --exit-status 'map(.method) == ["GET", "PATCH"]'
+
   reuse:
     name: Check REUSE
     runs-on: ubuntu-latest
