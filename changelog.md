@@ -12,6 +12,7 @@ SPDX-License-Identifier: CC-BY-4.0
 #### Changes
 
 - Removed the old and now unsupported `logoPosition` and `logoWidth` parameters and added support for the new `logoSize` parameter instead. Thanks to [@jamessouth](https://github.com/jamessouth) for this contribution!
+- Updated dependencies, which also fixes a known vulnerability in one of them. Badges created in SVG mode now use the new shields.io color palette with higher text contrast.
 
 ## [Dynamic Badges Action 1.9.0](https://github.com/Schneegans/dynamic-badges-action/tree/v1.9.0)
 
